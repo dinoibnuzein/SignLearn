@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SignLearn • Latihan alfabet SIBI</title>
+<meta name="description" content="Belajar 24 huruf statis SIBI melalui contoh visual, kamera, dan kuis interaktif.">
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="assets/style.css">
+<script src="vendor/ort/ort.wasm.min.js" defer></script><script type="module" src="assets/app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a href="#latihan" class="brand"><img src="assets/icon.svg" alt="" width="38" height="38">SignLearn</a>
+ <nav aria-label="Halaman utama"><a href="#latihan">Latihan</a><a href="#kamus">Kamus</a><a href="#kuis">Kuis</a><a href="#analisis">Analisis</a></nav>
+ <button id="help" class="secondary" data-icon="help">Cara pakai</button>
+</div></header>
+<main class="wrap">
+ <div id="failure" hidden role="alert" class="warn"></div>
+ <div class="titleline"><div><h1 id="title">Latihan isyarat</h1><p id="desc">Kenali 24 huruf statis SIBI melalui kamera atau foto.</p></div>
+  <label id="pick"><span>Model aktif</span><select id="model" aria-label="Model aktif"></select></label>
+ </div>
+ <section id="practice">
+ <div class="grid">
+  <article class="viewer">
+    <div id="screen">
+     <div id="empty"><div class="cards" aria-hidden="true">
+      <div><img src="assets/letters/B.webp" alt=""><b>B</b></div>
+      <div><img src="assets/letters/L.webp" alt=""><b>L</b></div>
+      <div><img src="assets/letters/Y.webp" alt=""><b>Y</b></div>
+     </div><h2>Siap berlatih?</h2><p>Perlihatkan satu tangan dengan jelas.</p></div>
+     <video playsinline muted autoplay hidden id="video"></video>
+     <canvas hidden id="still"></canvas><canvas hidden id="overlay"></canvas>
+     <span id="live"><i></i><span>Kamera mati</span></span>
+     <button id="reset" class="round" aria-label="Bersihkan gambar" title="Bersihkan gambar" data-icon="close" hidden></button>
+    </div>
+    <div class="controls">
+     <button id="camera" data-icon="camera" class="primary">Aktifkan kamera</button>
+     <button id="upload" data-icon="upload" class="secondary">Unggah foto</button>
+     <button id="flip" class="secondary" aria-label="Balik gambar untuk prediksi" aria-pressed="false" title="Balik gambar untuk prediksi" data-icon="flip"></button>
+     <input type="file" accept="image/jpeg,image/png,image/webp" id="file" hidden>
+    </div>
+  </article>
+  <aside class="panel result">
+    <div class="line"><h2>Hasil prediksi</h2><span id="state">Menunggu</span></div>
+    <div id="readout"><strong id="letter">?</strong><div><span id="key">Huruf terdeteksi</span><b id="score">Belum ada</b><small id="speed"> </small></div></div>
+    <h3>Tiga kandidat teratas</h3><div id="ranks"></div>
+    <p id="feedback" role="status">Aktifkan kamera, unggah foto, atau pilih contoh untuk mulai.</p>
+  </aside>
+ </div>
+ <div class="under"><span data-icon="shield">Foto dan video diproses di perangkatmu.</span>
+ <label>Ambang skor <input type="range" min="40" max="95" step="5" value="80" id="threshold"><output id="value">80%</output></label></div>
+ <details id="roi"><summary>Tangan sulit terdeteksi? Atur bingkai manual</summary>
+<div><label><input type="checkbox" id="manual"> Aktifkan bingkai manual</label>
+<label>Ukuran <input type="range" id="boxSize" min="20" max="100" value="64"></label>
+<button id="center" class="secondary">Ke tengah</button></div>
+<p>Klik atau ketuk foto maupun video untuk memindahkan bingkai. Isi kotak dengan satu tangan dan sedikit ruang di tepinya. Mode ini tetap memprediksi meski tidak ada tangan. Kuis kamera selalu memakai deteksi otomatis.</p>
+</details>
+<div id="examples"><div class="line"><h2>Coba dengan contoh</h2><a href="#kamus">Buka kamus ↗</a></div>
+ <p>Pilih satu foto latihan untuk melihat prediksi model.</p>
+ <div id="samples"></div></div>
+ </section>
+ <section hidden id="dictionary"><div class="panel intro" id="focus"></div><div id="alphabet"></div></section>
+ <section hidden id="quiz"><div id="play" class="panel"></div></section>
+ <section hidden id="analysis">
+ <div class="panel tablepanel"><div id="split"></div><div class="overflow"><table><thead><tr><th>Model</th><th>Akurasi</th><th>Presisi</th><th>Recall</th><th>F1</th><th>Inferensi</th><th>Ukuran</th></tr></thead><tbody id="scores"></tbody></table></div><p id="metricnote"></p></div>
+ <div class="line plots"><h2>Detail eksperimen</h2><select aria-label="Pilih model analisis" id="plotmodel"></select></div>
+ <div id="details" class="panel"></div></section>
+ <noscript>Aktifkan JavaScript agar model dapat berjalan di browser ini.</noscript>
+</main>
+<footer class="wrap"><div>SignLearn &nbsp; · &nbsp; Sistem Isyarat Bahasa Indonesia</div><a href="https://doi.org/10.17632/yhsgmynccf.1" target="_blank" rel="noopener">Foto diadaptasi dari T. Andriyanto, 2024 · CC BY 4.0 ↗</a></footer>
+<dialog id="guide"><div class="line"><h2>Mulai latihan</h2><button class="round" id="close" data-icon="close" aria-label="Tutup"></button></div>
+<ol><li>Buka <b>Kamus</b> dan pilih huruf yang ingin dipraktikkan. J dan Z memerlukan gerakan sehingga belum tersedia.</li>
+<li>Klik <b>Aktifkan kamera</b> dan izinkan akses. Tunjukkan satu tangan utuh di tempat terang. Tahan posisi sampai tiga prediksi berturut-turut konsisten.</li>
+<li>Untuk foto, gunakan JPG, PNG, atau WebP. Tombol dua segitiga membalik gambar sebelum diproses. Coba jika arah tangan berlawanan. Jika tangan terlewat, gunakan bingkai manual di bawah kamera.</li>
+<li>Jika hasilnya meragukan, cek cahaya, jarak, dan arah telapak. Model bisa salah meski skornya tinggi. Bandingkan dengan kamus.</li></ol>
+<p>Kuis tersedia dalam mode pilihan ganda dan praktik kamera. Foto contoh berasal dari data latih. Nilai pengujian terpisah ada di Analisis.</p>
+<button id="done" class="primary">Mengerti</button></dialog>
+</body></html>

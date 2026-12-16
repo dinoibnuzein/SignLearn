@@ -1,0 +1,16 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "SignLearn - Jalankan website lokal",
+      "type": "process",
+      "command": "python3",
+      "args": ["jalankan.py"],
+      "windows": {"command": "py", "args": ["-3", "jalankan.py"]},
+      "options": {"cwd": "${workspaceFolder}"},
+      "problemMatcher": [],
+      "presentation": {"reveal": "always", "panel": "dedicated"},
+      "group": {"kind": "build", "isDefault": true}
+    }
+  ]
+}
