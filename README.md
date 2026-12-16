@@ -1,13 +1,3 @@
----
-title: SignLearn AI
-emoji: 🖐️
-colorFrom: green
-colorTo: yellow
-sdk: static
-app_file: index.html
-pinned: false
----
-
 # SignLearn AI
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
@@ -19,7 +9,8 @@ pinned: false
 ![MediaPipe](https://img.shields.io/badge/MediaPipe-007F8B?style=flat-square&logo=mediapipe&logoColor=white)
 ![ONNX Runtime Web](https://img.shields.io/badge/ONNX%20Runtime%20Web-29435C?style=flat-square&logo=onnx&logoColor=white)
 ![Google Colab](https://img.shields.io/badge/Google%20Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=black)
-[**Buka live demo**](https://dinoibnuzein.github.io/signlearn-ai/) · [Notebook Colab](experiments/SignLearn_UAP_Colab.ipynb) · [Hasil eksperimen](experiments/hasil/perbandingan.csv)
+
+[**Buka live demo**](https://signlearnai.streamlit.app/) · [Notebook Colab](experiments/SignLearn_UAP_Colab.ipynb) · [Hasil eksperimen](experiments/hasil/perbandingan.csv)
 
 **Latihan 24 huruf statis Sistem Isyarat Bahasa Indonesia (SIBI)**
 
